@@ -1,0 +1,3 @@
+estructura,NSE_cal,KGE_cal,PBIAS_%_cal,NSE_val,KGE_val,PBIAS_%_val,meses_q75_dentro,error_abs_medio_q75_%,criterio_metricas,criterio_q75,cumple
+gr4j,0.850,0.911,0.934,0.806,0.842,-8.430,4,26.506,True,False,False
+hbv,0.860,0.927,0.953,0.849,0.844,-8.513,7,17.722,True,False,False

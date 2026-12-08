@@ -1,0 +1,30 @@
+RS MINERVE - Parameters
+Version 4.0.0.0 - lunes, 7 de diciembre de 2026 23:57
+Model: model/huancane_gr4j.rsm
+Description: huancane
+Database: 
+OBJECTS
+Comparator	1
+GR4J	4
+Junction	3
+Source	1
+Station	4
+VALUES
+Comparator	Zone	Reference threshold (m3/s)	Simulation threshold (m3/s)	Warm up period (d)
+Comp_PuenteHuancane	1	0.5	0.5	3530
+GR4J	Zone	A (m2)	X1 (mm)	X2 (mm/d)	X3 (mm)	X4 (d)
+GR4J_SC1	1	929500000	47.1577	0	165.4908	2.0872541
+GR4J_SC2	1	907700000	47.1577	0	165.4908	2.0872541
+GR4J_SC3	1	1105600000	47.1577	0	165.4908	2.0872541
+GR4J_SC4	1	567100000	47.1577	0	165.4908	2.0872541
+Junction	Zone
+J_B	1
+J_A	1
+J_Salida	1
+Source	Zone
+Qobs_PuenteHuancane	1
+Station	Zone	X (m)	Y (m)	Z (m)	Search Radius (m)	No. min. of stations (-)	Gradient P (1/m)	Gradient T (°C/m)	Gradient ETP (1/m)	Coeff P (-)	Coeff T (-)	Coeff ETP (-)
+VS_SC1	1	403740	8374377	4385	1000	1	0	0	0	1	0	1
+VS_SC2	1	426540	8355537	4295	1000	1	0	0	0	1	0	1
+VS_SC3	1	445560	8324637	4124	1000	1	0	0	0	1	0	1
+VS_SC4	1	409380	8337267	4017	1000	1	0	0	0	1	0	1

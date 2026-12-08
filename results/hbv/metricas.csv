@@ -1,0 +1,5 @@
+periodo,paso,n,NSE,KGE,PBIAS_%,r
+calibración,diario,6796,0.797,0.896,0.443,0.897
+calibración,mensual,211,0.860,0.927,0.953,0.932
+validación,diario,3323,0.784,0.832,-7.787,0.887
+validación,mensual,101,0.849,0.844,-8.513,0.924

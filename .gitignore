@@ -1,0 +1,28 @@
+# Datos crudos e intermedios: se bajan de su fuente y se rehacen con los scripts 01 a 03
+data/raw/
+data/interim/
+
+# Resultados completos de RS MINERVE (pesados; se rehacen con 09_evaluar.py) y bitácoras con rutas locales
+*.dst
+*.dsx
+*.log
+
+# Series diarias de lluvia y temperatura PISCO por subcuenca (PISCOp v3.0 no declara licencia);
+# se rehacen con scripts/05_series_subcuencas.py
+data/processed/series_subcuencas.csv
+model/datos_rsminerve.csv
+
+# Notas de trabajo locales
+PLAN.md
+ESTADO.md
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Credenciales (el repositorio no usa ninguna; protección ante errores)
+.env
+*credentials*.json
+*.pem
+*.key

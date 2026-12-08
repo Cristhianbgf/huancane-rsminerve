@@ -1,0 +1,20 @@
+name: huancane-rsminerve
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - xarray
+  - netcdf4
+  - geopandas
+  - rasterio
+  - rioxarray
+  - pyflwdir
+  - matplotlib
+  - shapely
+  - pyproj
+  - affine
+  - pip
+  - pip:
+      - pythonnet
