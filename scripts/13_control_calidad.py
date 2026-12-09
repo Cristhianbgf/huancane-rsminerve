@@ -13,14 +13,14 @@ Insumos: model/datos_rsminerve.csv (última columna = caudal diario observado, m
          data/processed/series_subcuencas.csv (lluvia diaria por subcuenca, mm/d).
 Salidas: results/control_calidad_anual.csv, results/vacios_caudal.csv, figures/control_calidad.png
 """
+import sys
 from pathlib import Path
 
-import matplotlib
+import numpy as np
+import pandas as pd
 
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
-import pandas as pd  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import estilo  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parents[1]
 AREAS = {"SC1": 929.5, "SC2": 907.7, "SC3": 1105.6, "SC4": 567.1}  # km2
@@ -28,7 +28,6 @@ AREA_EST = 3549.968          # km2, área de la estación (CAMELS-PE)
 MIN_DIAS = 330               # días con dato para considerar completo un año hidrológico
 MIN_VACIO = 30               # días seguidos para reportar un vacío
 AÑO_INI, AÑO_FIN = 1988, 2019  # año de inicio (septiembre) del primer y último año hidrológico
-MESES = ["sep", "oct", "nov", "dic", "ene", "feb", "mar", "abr", "may", "jun", "jul", "ago"]
 
 
 def coma(x, d=2):
@@ -108,22 +107,20 @@ def main():
     mat = comp.unstack().reindex(columns=range(12)).to_numpy()
 
     # Figura
-    plt.rcParams.update({"font.size": 8, "axes.linewidth": 0.6, "font.family": "DejaVu Sans"})
-    fig = plt.figure(figsize=(17 / 2.54, 16 / 2.54), dpi=200, layout="constrained")
+    fig = estilo.figura(15.0)
     gs = fig.add_gridspec(2, 2, height_ratios=[1.15, 1])
     a1 = fig.add_subplot(gs[0, 0])
     a2 = fig.add_subplot(gs[0, 1])
     a3 = fig.add_subplot(gs[1, :])
 
     im = a1.imshow(mat, aspect="auto", cmap="YlGnBu", vmin=0, vmax=1, interpolation="nearest")
-    a1.set_xticks(range(12), MESES, fontsize=7)
+    a1.set_xticks(range(12), estilo.MESES, rotation=90)
     años = list(range(AÑO_INI, AÑO_FIN + 1))
-    a1.set_yticks(range(0, len(años), 3), [f"{a}/{str(a + 1)[2:]}" for a in años[::3]], fontsize=7)
+    a1.set_yticks(range(0, len(años), 3), [f"{a}/{str(a + 1)[2:]}" for a in años[::3]])
     a1.set_xlabel("Mes (año hidrológico)")
     a1.set_ylabel("Año hidrológico")
-    cb = fig.colorbar(im, ax=a1, fraction=0.05, pad=0.03)
-    cb.set_label("Fracción de días con dato", fontsize=7)
-    cb.ax.tick_params(labelsize=7)
+    cb = fig.colorbar(im, ax=a1, fraction=0.05, pad=0.02, aspect=30)
+    cb.set_label("Fracción de días con dato", labelpad=2)
     cb.set_ticks([0, 0.5, 1])
     cb.set_ticklabels(["0", "0,5", "1"])
 
@@ -134,26 +131,26 @@ def main():
         a2.plot(xs, np.polyval(coef, xs), "-", lw=1.4, color=col, label=f"{et}, pendiente {coma(coef[0], 3)}")
     a2.set_xlabel("Lluvia acumulada (mm)")
     a2.set_ylabel("Caudal acumulado (mm)")
-    a2.legend(frameon=False, fontsize=7, loc="upper left")
-    a2.ticklabel_format(style="plain")
+    a2.legend(loc="upper left")
+    estilo.eje_coma(a2.xaxis)
+    estilo.eje_coma(a2.yaxis)
 
     x = np.arange(len(anual))
     a3.bar(x, anual.Q_sobre_P.fillna(0), color="#1f6fb4", width=0.7)
     for i in np.where(~anual.completo)[0]:
-        a3.text(i, 0.005, "incompleto", rotation=90, ha="center", va="bottom", fontsize=6, color="0.35")
+        a3.text(i, 0.005, "incompleto", rotation=90, ha="center", va="bottom", fontsize=6, color="0.4")
     media = anual.Q_sobre_P.mean()
     a3.axhline(media, color="#c0392b", lw=1, ls="--", label=f"Media = {coma(media)}")
-    a3.set_xticks(x, anual.año_hidrologico, rotation=60, ha="right", fontsize=7)
+    a3.set_xticks(x, anual.año_hidrologico, rotation=60, ha="right", rotation_mode="anchor")
     a3.set_xlabel("Año hidrológico (septiembre-agosto)")
     a3.set_ylabel("Coeficiente de escorrentía Q/P (-)")
-    a3.legend(frameon=False, fontsize=7, loc="upper right")
-    a3.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: coma(v, 2)))
+    a3.legend(loc="upper right")
+    a3.set_xlim(-0.6, len(anual) - 0.4)
+    estilo.eje_coma(a3.yaxis, 2)
 
-    for ax, t in ((a1, "(a)"), (a2, "(b)"), (a3, "(c)")):
-        ax.text(-0.02, 1.03, t, transform=ax.transAxes, fontsize=9, fontweight="bold",
-                va="bottom", ha="right")
-    fig.savefig(RAIZ / "figures" / "control_calidad.png", dpi=200)
-    plt.close(fig)
+    estilo.rotular([a1, a2, a3], ["(a) Completitud del caudal diario", "(b) Doble masa",
+                                  "(c) Coeficiente de escorrentía anual"])
+    estilo.guardar(fig, RAIZ / "figures" / "control_calidad.png")
 
     # Resumen en pantalla
     tot_obs, tot_dias = int(q.notna().sum()), len(q)

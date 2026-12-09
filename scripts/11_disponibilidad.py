@@ -22,14 +22,11 @@ disponibilidad_mensual.csv, volumen_anual.csv; figura figures/<e>/disponibilidad
 import sys
 from pathlib import Path
 
-import matplotlib
-
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
-import pandas as pd  # noqa: E402
+import numpy as np
+import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import estilo  # noqa: E402
 import estructuras  # noqa: E402
 
 RUTAS = estructuras.rutas()
@@ -162,34 +159,35 @@ def main():
     disp.to_csv(RES / "disponibilidad_mensual.csv", index=False, float_format="%.3f")
     vol.to_csv(RES / "volumen_anual.csv", index=False, float_format="%.1f")
 
-    # Figura: estación (observado, simulado y corregido) y Q75 corregido por subcuenca
+    # Figura: estación (observado, simulado y corregido) y Q75 por subcuenca
     etiquetas = [NOMBRE_MES[k] for k in MESES]
     x = np.arange(12)
-    fig, axs = plt.subplots(1, 2, figsize=(11, 3.8), gridspec_kw={"width_ratios": [1.1, 1]})
+    fig = estilo.figura(7.0)
+    axs = fig.subplots(1, 2)
     e = disp[disp.punto == "Puente Huancané"]
-    axs[0].bar(x, e.Q_medio_m3s, color="#c6dbef", label=f"Caudal medio ({etiqueta})")
-    axs[0].bar(x, e.Q75_m3s, width=0.5, color="#1f77b4", label=f"Q75 % ({etiqueta})")
+    axs[0].bar(x, e.Q_medio_m3s, width=0.8, color="#c6dbef", label=f"Caudal medio {etiqueta}")
+    axs[0].bar(x, e.Q75_m3s, width=0.45, color=estilo.C_SIM, label=f"Q75 {etiqueta}")
     axs[0].errorbar(x, con.Q75_obs_m3s, yerr=[con.Q75_obs_m3s - con.Q75_obs_p05, con.Q75_obs_p95 - con.Q75_obs_m3s],
-                    fmt="o", color="#222222", ms=4, capsize=2, lw=0.8, label="Q75 % observado (IC 90 %)")
+                    fmt="o", color="#222222", ms=3, capsize=1.8, lw=0.7, label="Q75 observado (IC 90 %)")
     if cumple:
-        axs[0].plot(x, e.Q75_sim_m3s, "x", color="#d62728", ms=5, label="Q75 % sin corregir")
+        axs[0].plot(x, e.Q75_sim_m3s, "x", color="#d62728", ms=4, label="Q75 sin corregir")
     axs[0].set_xticks(x, etiquetas)
     axs[0].set_ylabel("Caudal (m³/s)")
-    axs[0].set_title("Puente Huancané", fontsize=10)
-    axs[0].legend(frameon=False, fontsize=8)
+    axs[0].set_ylim(0, e.Q_medio_m3s.max() * 1.45)
+    axs[0].legend(loc="upper right")
     for punto, color in zip(["SC1", "SC2", "SC3", "Confluencia B (SC1+SC2)"],
                             ["#6baed6", "#3182bd", "#fd8d3c", "#08519c"]):
-        s = disp[disp.punto == punto]
-        axs[1].plot(x, s.Q75_m3s, marker="o", ms=3, color=color, label=punto)
+        s_ = disp[disp.punto == punto]
+        axs[1].plot(x, s_.Q75_m3s, marker="o", ms=2.5, lw=0.9, color=color, label=punto)
     axs[1].set_xticks(x, etiquetas)
     axs[1].set_yscale("log")
-    axs[1].set_ylabel(f"Q75 % {etiqueta} (m³/s)")
-    axs[1].set_title("Salida de subcuencas (sin aforo)", fontsize=10)
-    axs[1].legend(frameon=False, fontsize=8)
-    axs[1].grid(alpha=0.3, which="both")
-    fig.tight_layout()
-    fig.savefig(FIG / "disponibilidad_q75.png", dpi=150)
-    plt.close(fig)
+    estilo.eje_log_plano(axs[1].yaxis)
+    axs[1].set_ylabel(f"Q75 {etiqueta} (m³/s)")
+    axs[1].grid(alpha=0.3, which="both", lw=0.4)
+    axs[1].set_ylim(0.12, None)
+    axs[1].legend(loc="lower center", ncols=2, columnspacing=1.2)
+    estilo.rotular(axs, ["(a) Puente Huancané", "(b) Salida de subcuencas sin aforo"])
+    estilo.guardar(fig, FIG / "disponibilidad_q75.png")
 
     pd.set_option("display.width", 200)
     print("\nValidación cruzada (meses dentro del IC 90 % de la mitad de prueba)\n", resumen.to_string())

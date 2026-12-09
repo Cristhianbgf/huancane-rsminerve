@@ -16,7 +16,7 @@ Se dividió en cuatro subcuencas a partir de sus dos confluencias principales (f
 
 ![Figura 1](../figures/mapa_ubicacion.png)
 
-*Figura 1. Ubicación de la cuenca del río Huancané hasta Puente Huancané, subcuencas y red de drenaje.*
+*Figura 1. Ubicación de la cuenca del río Huancané hasta Puente Huancané, con las subcuencas del modelo, la red de drenaje, los límites políticos, la red vial nacional y las capitales de distrito. Mapa principal y mapa de Puno en WGS 84 / UTM zona 19 Sur, el del Perú en coordenadas geográficas WGS 84; el principal a escala 1:1 000 000 a 16 cm de ancho. Fuentes INEI 2023 (límites y capitales de distrito), MTC 2024 (red vial nacional), INGEMMET (países limítrofes), Copernicus GLO-30 (relieve, red de drenaje y lago) y CAMELS-PE (estación).*
 
 *Tabla 1. Subcuencas del modelo.*
 
@@ -41,7 +41,7 @@ Lluvia media de los años hidrológicos 1990/91 a 2019/20.
 | Temperatura máxima y mínima diarias | PISCOt v1.2 (SENAMHI, Figshare) | 0,1°, 1981–2020 | ETP de Hargreaves y temperatura de HBV |
 | ETP de referencia | PISCOeo_pm v1.0 (Huerta et al., 2022), variable `pet` de CAMELS-PE | Diario, 1981–2016 | Ajuste mensual de la ETP de Hargreaves |
 | Modelo digital de elevación | Copernicus GLO-30 (ESA, 2021) | 30 m | Delimitación y mapa |
-| Límites del Perú | geoBoundaries (Runfola et al., 2020) | — | Mapa de ubicación |
+| Límites, capitales de distrito y red vial | INEI (2023), MTC (2024), INGEMMET, en las versiones de GEO GPS Perú | — | Mapa de ubicación |
 
 El modelo termina en 2020 porque PISCOt v1.2 llega hasta ese año. El caudal de CAMELS-PE viene en mm/día y se pasa a m³/s con el área de la estación en CAMELS-PE (3 549,968 km²).
 
@@ -251,7 +251,7 @@ El régimen es marcadamente estacional. De enero a abril pasa el 82 % del volume
 
 ## 11. Reproducción
 
-Se necesita RS MINERVE 2.9.1.0 (versión portátil de CREALP) y el entorno conda de `environment.yml`. `scripts/correr_estructura.sh` toma la carpeta del programa de `RSMINERVE_DIR` y la del entorno de `CONDA_ENV_DIR`. Los datos crudos no van en el repositorio. PISCO se baja de Figshare (artículos en el docstring de `scripts/01_recortar_pisco.py`), CAMELS-PE de Zenodo (https://doi.org/10.5281/zenodo.21195425), el GLO-30 del bucket público `copernicus-dem-30m` y los límites del Perú de geoBoundaries (archivo `geoBoundaries-PER-ADM2_simplified.geojson`).
+Se necesita RS MINERVE 2.9.1.0 (versión portátil de CREALP) y el entorno conda de `environment.yml`. `scripts/correr_estructura.sh` toma la carpeta del programa de `RSMINERVE_DIR` y la del entorno de `CONDA_ENV_DIR`. Los datos crudos no van en el repositorio. PISCO se baja de Figshare (artículos en el docstring de `scripts/01_recortar_pisco.py`), CAMELS-PE de Zenodo (https://doi.org/10.5281/zenodo.21195425), el GLO-30 del bucket público `copernicus-dem-30m` y las capas del mapa (límites departamentales, provinciales y distritales del INEI 2023, centros poblados del INEI, red vial nacional del MTC 2024 y países de América del Sur) de GEO GPS Perú.
 
 ```bash
 python scripts/01_recortar_pisco.py RUTA_PISCOp_d.nc RUTA_tmax.nc RUTA_tmin.nc
@@ -263,7 +263,8 @@ scripts/correr_estructura.sh hbv     # genera, calibra, evalúa y calcula la dis
 scripts/correr_estructura.sh gr4j    # estructura de comparación
 python scripts/12_comparar_estructuras.py
 python scripts/13_control_calidad.py
-python scripts/14_mapa.py RUTA_geoBoundaries-PER-ADM2_simplified.geojson
+python scripts/14_mapa.py --departamentos RUTA --provincias RUTA --distritos RUTA \
+    --poblados RUTA --vias RUTA --paises RUTA
 HUANCANE_ESTRUCTURA=hbv python scripts/15_balance_hidrico.py
 ```
 
@@ -282,8 +283,10 @@ Cada calibración con SCE-UA toma unos 15 minutos en un equipo de escritorio.
 - Gutierrez, L., y Lavado-Casimiro, W. (2026). High-resolution grids of rainfall for Peru - PISCOp v3.0 dataset [conjunto de datos]. Figshare. https://doi.org/10.6084/m9.figshare.32411886.v2
 - Hargreaves, G. H., y Samani, Z. A. (1985). Reference crop evapotranspiration from temperature. *Applied Engineering in Agriculture*, 1(2), 96–99.
 - Huerta, A., Bonnesoeur, V., Cuadros-Adriazola, J., Gutierrez, L., Ochoa-Tocachi, B. F., Román-Dañobeytia, F., y Lavado-Casimiro, W. (2022). PISCOeo_pm, a reference evapotranspiration gridded database based on FAO Penman-Monteith in Peru. *Scientific Data*, 9, 328.
+- INEI (2023). Límites departamentales, provinciales y distritales y centros poblados del Perú [capas vectoriales]. Instituto Nacional de Estadística e Informática, versión de GEO GPS Perú.
+- INGEMMET. Países de América del Sur [capa vectorial]. Instituto Geológico, Minero y Metalúrgico, versión de GEO GPS Perú.
 - Llauca, H., Montesinos-Caceres, C., Gutierrez-Reynaga, M., y Lavado-Casimiro, W. (2026). CAMELS-PE: Catchment Attributes and Meteorology for Large-sample Studies in Peru (v1.0.1) [conjunto de datos]. Zenodo. https://doi.org/10.5281/zenodo.21195425
+- MTC (2024). Red vial nacional [capa vectorial]. Ministerio de Transportes y Comunicaciones, Provías Nacional, versión de GEO GPS Perú.
 - Moriasi, D. N., Arnold, J. G., Van Liew, M. W., Bingner, R. L., Harmel, R. D., y Veith, T. L. (2007). Model evaluation guidelines for systematic quantification of accuracy in watershed simulations. *Transactions of the ASABE*, 50(3), 885–900.
 - Perrin, C., Michel, C., y Andréassian, V. (2003). Improvement of a parsimonious model for streamflow simulation. *Journal of Hydrology*, 279, 275–289.
-- Runfola, D., et al. (2020). geoBoundaries: A global database of political administrative boundaries. *PLoS ONE*, 15(4), e0231866.
 - SENAMHI. PISCOt v1.2, temperatura máxima y mínima diaria grillada del Perú, 1981–2020 [conjunto de datos]. Figshare, archivos 40343707 (Tmax) y 40343728 (Tmin). Consultado en diciembre de 2026.
