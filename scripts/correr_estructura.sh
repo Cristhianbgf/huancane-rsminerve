@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Corre la cadena completa para una estructura: generar, calibrar, evaluar, figuras y disponibilidad.
+# Corre la cadena completa para una estructura: generar, calibrar, evaluar, figuras, disponibilidad y balance oferta–demanda.
 # Uso (Git Bash): scripts/correr_estructura.sh hbv   (o gr4j)
 # Requiere el entorno conda huancane-rsminerve en CONDA_ENV_DIR y RS MINERVE en RSMINERVE_DIR.
 set -euo pipefail
@@ -14,6 +14,6 @@ for s in 06_generar_modelo 08_calibrar 09_evaluar; do
   echo "== $s"; "$E/python.exe" -I "$P/scripts/$s.py" 2>&1 | { grep -vE "^Warning|^\s+en " || true; }
 done
 cd "$P"
-for s in 10_figuras_desempeno 11_disponibilidad; do
+for s in 10_figuras_desempeno 11_disponibilidad 16_balance_oferta_demanda; do
   echo "== $s"; "$E/python.exe" -I "scripts/$s.py"
 done
