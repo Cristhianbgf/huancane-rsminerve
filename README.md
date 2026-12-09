@@ -54,7 +54,7 @@ RS MINERVE no trae una API documentada para Python. Aquí se resolvió así.
 | Temperatura diaria | PISCOt v1.2, SENAMHI (Figshare, archivos 40343707 y 40343728) | Sin verificar |
 | ETP de referencia | PISCOeo_pm v1.0 (Huerta et al., 2022), en CAMELS-PE | CC BY 4.0 |
 | Elevación | Copernicus GLO-30 (bucket público `copernicus-dem-30m`) | Licencia Copernicus DEM (ver atribución abajo) |
-| Límites del Perú | geoBoundaries (Runfola et al., 2020) | CC BY 4.0 |
+| Límites, capitales de distrito y red vial (solo el mapa) | INEI 2023, MTC 2024 e INGEMMET, versiones de GEO GPS Perú | Uso con atribución, sin licencia explícita; solo se publica la figura derivada |
 
 La delimitación y el mapa se hicieron con Copernicus DEM. Atribución exigida por su licencia: «produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved».
 
@@ -82,7 +82,8 @@ scripts/correr_estructura.sh hbv
 scripts/correr_estructura.sh gr4j
 python scripts/12_comparar_estructuras.py
 python scripts/13_control_calidad.py
-python scripts/14_mapa.py RUTA_geoBoundaries-PER-ADM2_simplified.geojson
+python scripts/14_mapa.py --departamentos RUTA --provincias RUTA --distritos RUTA \
+    --poblados RUTA --vias RUTA --paises RUTA
 HUANCANE_ESTRUCTURA=hbv python scripts/15_balance_hidrico.py
 ```
 
@@ -99,4 +100,4 @@ docs/             memoria de cálculo
 
 ## Licencia
 
-Código bajo licencia MIT (`LICENSE`). Los datos derivados conservan la licencia de su fuente; cítense CAMELS-PE, PISCO y geoBoundaries al usarlos.
+Código bajo licencia MIT (`LICENSE`). Los datos derivados conservan la licencia de su fuente; cítense CAMELS-PE, PISCO, Copernicus, INEI, MTC e INGEMMET al usarlos.
