@@ -1,0 +1,115 @@
+# Demandas de agua de la cuenca del rio Huancane segun MINAG-ANA-DCPRH (2010), Estudio Hidrologico de las Cuencas Huancane y Suches.
+# https://sinia.minam.gob.pe/sites/default/files/siar-puno/archivos/public/docs/534.pdf
+# demanda_agricola_hm3 Cuadro 9.52 (pagina PDF 304), volumen mensual en hm3; eficiencia de riego usada por la fuente 45 % (PDF 299).
+#   Medio Alto Huancane y Medio Bajo Huancane no figuran en el Cuadro 9.52 y se registran con 0.
+# demanda_poblacional_ls Cuadro 9.66 (pagina PDF 308), caudal otorgado en l/s por subcuenca, constante todo el ano.
+# mes es el mes calendario (1 a 12); las tablas de la fuente van en orden de ano agricola Ago a Jul.
+subcuenca_ana,mes,demanda_agricola_hm3,demanda_poblacional_ls
+Alto Huancané,8,0.43,3.00
+Alto Huancané,9,0.47,3.00
+Alto Huancané,10,0.46,3.00
+Alto Huancané,11,0.36,3.00
+Alto Huancané,12,0.13,3.00
+Alto Huancané,1,0.00,3.00
+Alto Huancané,2,0.00,3.00
+Alto Huancané,3,0.11,3.00
+Alto Huancané,4,0.34,3.00
+Alto Huancané,5,0.51,3.00
+Alto Huancané,6,0.47,3.00
+Alto Huancané,7,0.32,3.00
+Pistune,8,0.64,3.50
+Pistune,9,0.65,3.50
+Pistune,10,0.64,3.50
+Pistune,11,0.54,3.50
+Pistune,12,0.32,3.50
+Pistune,1,0.00,3.50
+Pistune,2,0.02,3.50
+Pistune,3,0.21,3.50
+Pistune,4,0.54,3.50
+Pistune,5,0.70,3.50
+Pistune,6,0.67,3.50
+Pistune,7,0.46,3.50
+Medio Alto Huancané,8,0.00,1.16
+Medio Alto Huancané,9,0.00,1.16
+Medio Alto Huancané,10,0.00,1.16
+Medio Alto Huancané,11,0.00,1.16
+Medio Alto Huancané,12,0.00,1.16
+Medio Alto Huancané,1,0.00,1.16
+Medio Alto Huancané,2,0.00,1.16
+Medio Alto Huancané,3,0.00,1.16
+Medio Alto Huancané,4,0.00,1.16
+Medio Alto Huancané,5,0.00,1.16
+Medio Alto Huancané,6,0.00,1.16
+Medio Alto Huancané,7,0.00,1.16
+Muñani,8,1.45,6.88
+Muñani,9,1.68,6.88
+Muñani,10,1.61,6.88
+Muñani,11,1.43,6.88
+Muñani,12,0.91,6.88
+Muñani,1,0.05,6.88
+Muñani,2,0.31,6.88
+Muñani,3,0.67,6.88
+Muñani,4,1.22,6.88
+Muñani,5,1.61,6.88
+Muñani,6,1.43,6.88
+Muñani,7,1.12,6.88
+Medio Huancané,8,0.27,4.43
+Medio Huancané,9,0.29,4.43
+Medio Huancané,10,0.32,4.43
+Medio Huancané,11,0.23,4.43
+Medio Huancané,12,0.16,4.43
+Medio Huancané,1,0.00,4.43
+Medio Huancané,2,0.02,4.43
+Medio Huancané,3,0.11,4.43
+Medio Huancané,4,0.26,4.43
+Medio Huancané,5,0.32,4.43
+Medio Huancané,6,0.29,4.43
+Medio Huancané,7,0.19,4.43
+Tuyto,8,0.75,10.68
+Tuyto,9,0.83,10.68
+Tuyto,10,0.86,10.68
+Tuyto,11,0.78,10.68
+Tuyto,12,0.35,10.68
+Tuyto,1,0.00,10.68
+Tuyto,2,0.00,10.68
+Tuyto,3,0.13,10.68
+Tuyto,4,0.57,10.68
+Tuyto,5,0.75,10.68
+Tuyto,6,0.67,10.68
+Tuyto,7,0.51,10.68
+Medio Bajo Huancané,8,0.00,3.40
+Medio Bajo Huancané,9,0.00,3.40
+Medio Bajo Huancané,10,0.00,3.40
+Medio Bajo Huancané,11,0.00,3.40
+Medio Bajo Huancané,12,0.00,3.40
+Medio Bajo Huancané,1,0.00,3.40
+Medio Bajo Huancané,2,0.00,3.40
+Medio Bajo Huancané,3,0.00,3.40
+Medio Bajo Huancané,4,0.00,3.40
+Medio Bajo Huancané,5,0.00,3.40
+Medio Bajo Huancané,6,0.00,3.40
+Medio Bajo Huancané,7,0.00,3.40
+Llache,8,0.24,5.42
+Llache,9,0.26,5.42
+Llache,10,0.32,5.42
+Llache,11,0.23,5.42
+Llache,12,0.16,5.42
+Llache,1,0.00,5.42
+Llache,2,0.02,5.42
+Llache,3,0.08,5.42
+Llache,4,0.23,5.42
+Llache,5,0.27,5.42
+Llache,6,0.26,5.42
+Llache,7,0.16,5.42
+Bajo Huancané,8,0.05,26.95
+Bajo Huancané,9,0.08,26.95
+Bajo Huancané,10,0.08,26.95
+Bajo Huancané,11,0.08,26.95
+Bajo Huancané,12,0.05,26.95
+Bajo Huancané,1,0.00,26.95
+Bajo Huancané,2,0.00,26.95
+Bajo Huancané,3,0.00,26.95
+Bajo Huancané,4,0.03,26.95
+Bajo Huancané,5,0.03,26.95
+Bajo Huancané,6,0.03,26.95
+Bajo Huancané,7,0.03,26.95
